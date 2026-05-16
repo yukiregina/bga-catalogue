@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>BGA Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Maven+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Colors — BGA Tokens (semantic) */
+      --color-brand-primary: #131E29;
+      --color-brand-accent: #FFC600;
+      --color-surface-default: #FFFFFF;
+      --color-surface-elevated: #F7F7F8;
+      --color-surface-sunken: #EFEFF1;
+      --color-text-primary: #222222;
+      --color-text-secondary: #5C5C6B;
+      --color-text-muted: #6E6E7C;
+      --color-text-subtle: #3E3E4A;
+      --color-text-inverse: #FFFFFF;
+      --color-text-sku: #99999E;
+      --color-border-subtle: #DDDDE1;
+      --color-page-bg: #F3F2EF;
+
+      /* Spacing */
+      --spacing-1: 4px;
+      --spacing-2: 8px;
+      --spacing-3: 12px;
+      --spacing-4: 16px;
+      --spacing-6: 24px;
+      --spacing-8: 32px;
+
+      /* Radius */
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-card: 10px;
+      --radius-full: 999px;
+
+      /* Typography */
+      --font-primary: "Maven Pro", sans-serif;
+      --font-brand: "Lexend", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      font-size: 14px;
+      line-height: 1.55;
+      background: var(--color-page-bg);
+      padding: var(--spacing-8);
+      color: var(--color-text-primary);
+    }
+
+    h1 {
+      font-family: var(--font-brand);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--color-brand-primary);
+      margin-bottom: var(--spacing-6);
+    }
+
+    .filters {
+      display: flex;
+      gap: var(--spacing-2);
+      margin-bottom: var(--spacing-6);
+    }
+
+    button {
+      padding: 7px var(--spacing-3);
+      border: 1px solid rgba(0, 0, 0, 0.14);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-default);
+      color: var(--color-text-subtle);
+      cursor: pointer;
+      font-family: var(--font-primary);
+      font-size: 13px;
+      font-weight: 400;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--color-surface-sunken);
+    }
+
+    button.active {
+      background: var(--color-brand-primary);
+      border-color: var(--color-brand-primary);
+      color: var(--color-text-inverse);
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--spacing-3);
+    }
+
+    .card {
+      background: var(--color-surface-default);
+      border: 0.5px solid rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius-card);
+      padding: var(--spacing-3);
+    }
+
+    .sku {
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--color-text-sku);
+      margin-bottom: 0;
+    }
+
+    .name {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--color-brand-primary);
+      margin: var(--spacing-1) 0;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      margin-bottom: var(--spacing-2);
+    }
+
+    .cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 7px 0;
+      border: 0.5px solid rgba(0, 0, 0, 0.18);
+      border-radius: var(--radius-md);
+      background: var(--color-surface-default);
+      font-family: var(--font-primary);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--color-brand-primary);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .cta:hover {
+      background: var(--color-surface-sunken);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bandejas y Accesorios</h1>
+
+  <div class="filters">
+    <button class="active" onclick="filter('todos')">Todos</button>
+    <button onclick="filter('Curvas')">Curvas</button>
+    <button onclick="filter('Bandejas')">Bandejas</button>
+    <button onclick="filter('Soportes')">Soportes</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    let products = [];
+
+    // Load products.json
+    fetch('products.json')
+      .then(res => res.json())
+      .then(data => {
+        products = data;
+        render(products);
+      });
+
+    // Render cards
+    function render(list) {
+      const grid = document.getElementById('grid');
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="sku">${p.sku}</div>
+          <div class="name">${p.name}</div>
+          <div class="tag">${p.familia} · ${p.material}</div>
+          <div class="cta">+ Agregar a cotización</div>
+        </div>
+      `).join('');
+    }
+
+    // Filter by familia
+    function filter(familia) {
+      // Update active button
+      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+
+      // Filter products
+      if (familia === 'todos') {
+        render(products);
+      } else {
+        render(products.filter(p => p.familia === familia));
+      }
+    }
+  </script>
+
+</body>
+</html>

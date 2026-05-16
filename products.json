@@ -1,0 +1,50 @@
+[
+    {
+      "sku": "CT3114",
+      "name": "Curva Horizontal 90°",
+      "familia": "Curvas",
+      "tipo": "U Perforado",
+      "material": "SAE 1006",
+      "variantes": 5
+    },
+    {
+      "sku": "BT1001",
+      "name": "Bandeja Recta Perforada",
+      "familia": "Bandejas",
+      "tipo": "Perforado",
+      "material": "SAE 1006",
+      "variantes": 8
+    },
+    {
+      "sku": "TE4201",
+      "name": "TE Horizontal",
+      "familia": "TEs",
+      "tipo": "U Perforado",
+      "material": "AISI 304",
+      "variantes": 3
+    },
+    {
+      "sku": "RD5101",
+      "name": "Reducción Central",
+      "familia": "Reducciones",
+      "tipo": "Perforado",
+      "material": "Aluminio",
+      "variantes": 4
+    },
+    {
+      "sku": "CT3120",
+      "name": "Curva Vertical Interna",
+      "familia": "Curvas",
+      "tipo": "U Lisa",
+      "material": "SAE 1006",
+      "variantes": 5
+    },
+    {
+      "sku": "SP6001",
+      "name": "Soporte de Techo",
+      "familia": "Soportes",
+      "tipo": "Fijo",
+      "material": "SAE 1006",
+      "variantes": 2
+    }
+  ]
