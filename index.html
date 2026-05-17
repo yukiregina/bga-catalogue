@@ -8,7 +8,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Maven+Pro:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Colors — BGA Tokens (semantic) */
       --color-brand-primary: #131E29;
       --color-brand-accent: #FFC600;
       --color-surface-default: #FFFFFF;
@@ -22,8 +21,9 @@
       --color-text-sku: #99999E;
       --color-border-subtle: #DDDDE1;
       --color-page-bg: #F3F2EF;
+      --color-wa: #25D366;
+      --color-wa-hover: #1FAD52;
 
-      /* Spacing */
       --spacing-1: 4px;
       --spacing-2: 8px;
       --spacing-3: 12px;
@@ -31,14 +31,12 @@
       --spacing-6: 24px;
       --spacing-8: 32px;
 
-      /* Radius */
       --radius-sm: 4px;
       --radius-md: 6px;
       --radius-lg: 8px;
       --radius-card: 10px;
       --radius-full: 999px;
 
-      /* Typography */
       --font-primary: "Maven Pro", sans-serif;
       --font-brand: "Lexend", sans-serif;
     }
@@ -48,8 +46,57 @@
       font-size: 14px;
       line-height: 1.55;
       background: var(--color-page-bg);
-      padding: var(--spacing-8);
       color: var(--color-text-primary);
+      margin: 0; /* DAY 2 */
+    }
+
+    /* DAY 2 — Nav */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--color-brand-primary);
+      padding: var(--spacing-3) var(--spacing-8);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: var(--font-brand);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text-inverse);
+      letter-spacing: 0.5px;
+    }
+
+    .nav-cart {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      background: var(--color-brand-accent);
+      color: var(--color-brand-primary);
+      font-family: var(--font-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px var(--spacing-3);
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+    }
+
+    .nav-cart-count {
+      background: var(--color-brand-primary);
+      color: var(--color-brand-accent);
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+    }
+    /* fim nav */
+
+    .page {
+      padding: var(--spacing-8); /* DAY 2 — tirei o padding do body, coloquei aqui */
     }
 
     h1 {
@@ -141,30 +188,151 @@
       color: var(--color-brand-primary);
       cursor: pointer;
       transition: background 0.15s ease;
+      width: 100%;
     }
 
     .cta:hover {
       background: var(--color-surface-sunken);
     }
+
+    /* DAY 2 — estado "adicionado" */
+    .cta.added {
+      background: var(--color-brand-accent);
+      border-color: var(--color-brand-accent);
+      color: var(--color-brand-primary);
+      font-weight: 600;
+    }
+    /* DAY 2.2 — Drawer */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 20;
+    }
+
+    .overlay.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 360px;
+      height: 100%;
+      background: var(--color-surface-default);
+      z-index: 30;
+      padding: var(--spacing-6);
+      box-shadow: -4px 0 24px rgba(0,0,0,0.12);
+      transition: right 0.25s ease;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-6);
+    }
+
+    .drawer-title {
+      font-family: var(--font-brand);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-brand-primary);
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      font-size: 20px;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      padding: 0;
+    }
+
+    .drawer-item {
+      padding: var(--spacing-3) 0;
+      border-bottom: 1px solid var(--color-border-subtle);
+    }
+
+    .drawer-item-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-brand-primary);
+    }
+
+    .drawer-item-sku {
+      font-size: 11px;
+      color: var(--color-text-sku);
+    }
+
+    .drawer-empty {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: var(--spacing-8);
+    }
+
+    .btn-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-2);
+      width: 100%;
+      margin-top: var(--spacing-6);
+      padding: 12px 22px;
+      background: var(--color-wa);
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-primary);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-inverse);
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
+      transition: background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-wa:hover {
+      background: var(--color-wa-hover);
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.45);
+    }
   </style>
 </head>
 <body>
 
-  <h1>Bandejas y Accesorios</h1>
+  <!-- DAY 2 — Nav -->
+  <nav>
+    <span class="nav-logo">BGA Electric</span>
+    <button class="nav-cart" onclick="verCotizacion()">
+      Cotización
+      <span class="nav-cart-count" id="cart-count">0</span>
+    </button>
+  </nav>
 
-  <div class="filters">
-    <button class="active" onclick="filter('todos')">Todos</button>
-    <button onclick="filter('Curvas')">Curvas</button>
-    <button onclick="filter('Bandejas')">Bandejas</button>
-    <button onclick="filter('Soportes')">Soportes</button>
+  <div class="page">
+    <h1>Bandejas y Accesorios</h1>
+
+    <div class="filters">
+      <button class="active" onclick="filter('todos')">Todos</button>
+      <button onclick="filter('Curvas')">Curvas</button>
+      <button onclick="filter('Bandejas')">Bandejas</button>
+      <button onclick="filter('Soportes')">Soportes</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
   </div>
-
-  <div class="grid" id="grid"></div>
 
   <script>
     let products = [];
+    let cotizacion = []; // DAY 2 — array do carrinho
 
-    // Load products.json
     fetch('products.json')
       .then(res => res.json())
       .then(data => {
@@ -172,7 +340,6 @@
         render(products);
       });
 
-    // Render cards
     function render(list) {
       const grid = document.getElementById('grid');
       grid.innerHTML = list.map(p => `
@@ -180,18 +347,72 @@
           <div class="sku">${p.sku}</div>
           <div class="name">${p.name}</div>
           <div class="tag">${p.familia} · ${p.material}</div>
-          <div class="cta">+ Agregar a cotización</div>
+          <button class="cta" id="cta-${p.sku}" onclick="agregar('${p.sku}')">
+            + Agregar a cotización
+          </button>
         </div>
       `).join('');
     }
 
-    // Filter by familia
+    // DAY 2 — adiciona ao carrinho
+    function agregar(sku) {
+      const produto = products.find(p => p.sku === sku);
+      const jaExiste = cotizacion.find(p => p.sku === sku);
+
+      if (!jaExiste) {
+        cotizacion.push(produto);
+        atualizarContador();
+        marcarBotao(sku);
+      }
+    }
+
+    function atualizarContador() {
+      document.getElementById('cart-count').textContent = cotizacion.length;
+    }
+
+    function marcarBotao(sku) {
+      const btn = document.getElementById(`cta-${sku}`);
+      if (btn) {
+        btn.textContent = '✓ Agregado';
+        btn.classList.add('added');
+      }
+    }
+
+    function verCotizacion() {
+      const lista = document.getElementById('drawer-list');
+
+      if (cotizacion.length === 0) {
+        lista.innerHTML = '<div class="drawer-empty">Nenhum produto agregado ainda.</div>';
+      } else {
+        lista.innerHTML = cotizacion.map(p => `
+          <div class="drawer-item">
+            <div class="drawer-item-name">${p.name}</div>
+            <div class="drawer-item-sku">${p.sku}</div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('overlay').classList.add('open');
+    }
+
+    function fecharDrawer() {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('overlay').classList.remove('open');
+    }
+
+    function enviarWhatsApp() {
+      const texto = cotizacion.map(p => `• ${p.name} (${p.sku})`).join('\n');
+      const mensagem = `Hola! Quisiera cotizar los siguientes productos BGA:\n\n${texto}`;
+      const url = `https://wa.me/595XXXXXXXXX?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank');
+    }
+    
+
     function filter(familia) {
-      // Update active button
-      document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
       event.target.classList.add('active');
 
-      // Filter products
       if (familia === 'todos') {
         render(products);
       } else {
@@ -199,6 +420,17 @@
       }
     }
   </script>
-
+<!-- DAY 2.2 — Drawer -->
+<div class="overlay" id="overlay" onclick="fecharDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <span class="drawer-title">Cotización</span>
+    <button class="drawer-close" onclick="fecharDrawer()">✕</button>
+  </div>
+  <div id="drawer-list"></div>
+  <button class="btn-wa" onclick="enviarWhatsApp()">
+    Enviar por WhatsApp
+  </button>
+</div>
 </body>
 </html>
