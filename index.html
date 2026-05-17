@@ -39,6 +39,7 @@
 
       --font-primary: "Maven Pro", sans-serif;
       --font-brand: "Lexend", sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
     }
 
     body {
@@ -195,6 +196,58 @@
       background: var(--color-surface-sunken);
     }
 
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: var(--spacing-2);
+    }
+
+    .card-actions .cta {
+      flex: 1;
+    }
+
+    /* DS Button — secondary (underline link) */
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      height: 30px;
+      padding: 0 0 4px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--color-brand-primary);
+      border-radius: 0;
+      font-family: var(--font-primary);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--color-brand-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cta-secondary:hover {
+      border-bottom-width: 1.5px;
+      border-bottom-color: var(--color-brand-accent);
+      color: #1E3A4D;
+      background: transparent;
+    }
+
+    /* DS Button — primary sm */
+    .cta-primary {
+      background: var(--color-brand-accent);
+      color: var(--color-text-primary);
+      border-color: var(--color-brand-accent);
+      font-weight: 600;
+    }
+
+    .cta-primary:hover {
+      background: #FFD84D;
+      border-color: #FFD84D;
+    }
+
     /* DAY 2 — estado "adicionado" */
     .cta.added {
       background: var(--color-brand-accent);
@@ -347,9 +400,12 @@
           <div class="sku">${p.sku}</div>
           <div class="name">${p.name}</div>
           <div class="tag">${p.familia} · ${p.material}</div>
-          <button class="cta" id="cta-${p.sku}" onclick="agregar('${p.sku}')">
-            + Agregar a cotización
-          </button>
+          <div class="card-actions">
+            <a href="produto.html?sku=${p.sku}" class="cta-secondary">Ver ficha técnica →</a>
+            <button class="cta cta-primary" id="cta-${p.sku}" onclick="agregar('${p.sku}')">
+              + Agregar
+            </button>
+          </div>
         </div>
       `).join('');
     }

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha Técnica — BGA Electric</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700&family=Maven+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Lexend:wght@700&family=Maven+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-brand-primary: #131E29;
+      --color-brand-accent: #FFC600;
+      --color-surface-default: #FFFFFF;
+      --color-surface-elevated: #F7F7F8;
+      --color-surface-sunken: #EFEFF1;
+      --color-text-primary: #222222;
+      --color-text-secondary: #5C5C6B;
+      --color-text-muted: #6E6E7C;
+      --color-text-subtle: #3E3E4A;
+      --color-text-inverse: #FFFFFF;
+      --color-text-sku: #99999E;
+      --color-border-subtle: #DDDDE1;
+      --color-page-bg: #F3F2EF;
+
+      --spacing-1: 4px;
+      --spacing-2: 8px;
+      --spacing-3: 12px;
+      --spacing-4: 16px;
+      --spacing-6: 24px;
+      --spacing-8: 32px;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-card: 10px;
+      --radius-full: 999px;
+
+      --font-primary: "Maven Pro", sans-serif;
+      --font-brand: "Lexend", sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-primary);
+      font-size: 14px;
+      line-height: 1.55;
+      background: var(--color-page-bg);
+      color: var(--color-text-primary);
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--color-brand-primary);
+      padding: var(--spacing-3) var(--spacing-8);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: var(--font-brand);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--color-text-inverse);
+      text-decoration: none;
+    }
+
+    .nav-cart {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-2);
+      background: var(--color-brand-accent);
+      color: var(--color-brand-primary);
+      font-family: var(--font-primary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px var(--spacing-3);
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .nav-cart-count {
+      background: var(--color-brand-primary);
+      color: var(--color-brand-accent);
+      border-radius: var(--radius-full);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+    }
+
+    /* BREADCRUMB */
+    .breadcrumb {
+      padding: var(--spacing-3) var(--spacing-8);
+      font-size: 12px;
+      color: var(--color-text-muted);
+      border-bottom: 0.5px solid var(--color-border-subtle);
+      background: var(--color-surface-default);
+    }
+
+    .breadcrumb a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb span { color: var(--color-text-primary); }
+
+    /* PAGE */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: var(--spacing-6) var(--spacing-8);
+    }
+
+    /* PRODUCT GRID */
+    .product-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: var(--spacing-6);
+      background: var(--color-surface-default);
+      border: 0.5px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius-card);
+      padding: var(--spacing-6);
+      margin-bottom: var(--spacing-6);
+    }
+
+    /* IMAGE */
+    .image-area {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-2);
+    }
+
+    .image-main {
+      background: var(--color-surface-elevated);
+      border-radius: var(--radius-lg);
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .image-thumbs {
+      display: flex;
+      gap: var(--spacing-2);
+    }
+
+    .thumb {
+      width: 52px;
+      height: 52px;
+      background: var(--color-surface-elevated);
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+    }
+
+    .thumb.active {
+      border-color: var(--color-brand-primary);
+    }
+
+    /* INFO */
+    .info-area { display: flex; flex-direction: column; gap: var(--spacing-4); }
+
+    .tag-familia {
+      display: inline-block;
+      padding: 3px 8px;
+      background: var(--color-surface-sunken);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      color: var(--color-text-secondary);
+    }
+
+    .product-name {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--color-brand-primary);
+      line-height: 1.2;
+    }
+
+    .product-sku {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--color-text-sku);
+    }
+
+    /* SELECTORS */
+    .selector-label {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--spacing-1);
+    }
+
+    .selector-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-1);
+    }
+
+    .chip {
+
+        font-size: 12px;
+      padding: 5px 10px;
+      border: 0.5px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--color-text-secondary);
+      background: var(--color-surface-default);
+      transition: all 0.15s ease;
+
+    }
+
+    .chip:hover { background: var(--color-surface-sunken); }
+
+    .chip.active {
+      border-color: var(--color-brand-primary);
+      background: var(--color-brand-primary);
+      color: var(--color-text-inverse);
+      font-weight: 500;
+    }
+
+    /* SKU COMPOSTO */
+    .sku-composed {
+      background: var(--color-surface-sunken);
+      border-radius: var(--radius-md);
+      padding: 10px var(--spacing-3);
+    }
+
+    .sku-composed-label {
+      font-size: 11px;
+      color: var(--color-text-sku);
+      margin-bottom: 2px;
+    }
+
+    .sku-composed-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--color-brand-primary);
+    }
+
+    /* CTA ROW */
+    .cta-row {
+      display: flex;
+      gap: var(--spacing-2);
+      align-items: center;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 0.5px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      height: 36px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 36px;
+      border: none;
+      background: transparent;
+      font-size: 16px;
+      cursor: pointer;
+      color: var(--color-text-primary);
+    }
+
+    .qty-value {
+      width: 36px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    .btn-agregar {
+      flex: 1;
+      height: 36px;
+      border: 0.5px solid var(--color-border-subtle);
+      background: var(--color-surface-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-primary);
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--color-brand-primary);
+      transition: background 0.15s ease;
+    }
+
+    .btn-agregar:hover { background: var(--color-surface-sunken); }
+
+    .btn-agregar.added {
+      background: var(--color-brand-accent);
+      border-color: var(--color-brand-accent);
+      font-weight: 600;
+    }
+
+    .btn-whatsapp {
+      flex: 1;
+      height: 36px;
+      border: none;
+      background: #1D9E75;
+      color: white;
+      border-radius: var(--radius-md);
+      font-family: var(--font-primary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* TABS */
+    .tabs-bar {
+      border-top: 0.5px solid var(--color-border-subtle);
+      padding: 0 var(--spacing-6);
+      display: flex;
+      gap: var(--spacing-6);
+      background: var(--color-surface-default);
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+    }
+
+    .tab {
+      font-size: 13px;
+      padding: var(--spacing-3) 0;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .tab.active {
+      color: var(--color-text-primary);
+      font-weight: 500;
+      border-bottom-color: var(--color-brand-primary);
+    }
+
+    /* SPECS TABLE */
+    .specs-card {
+      background: var(--color-surface-default);
+      border: 0.5px solid rgba(0,0,0,0.08);
+      border-radius: var(--radius-card);
+      padding: var(--spacing-6);
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .specs-table td {
+      padding: 9px 0;
+      border-bottom: 0.5px solid var(--color-border-subtle);
+    }
+
+    .specs-table td:first-child {
+      color: var(--color-text-secondary);
+      width: 40%;
+    }
+
+    .specs-table tr:last-child td { border-bottom: none; }
+
+    /* NOT FOUND */
+    .not-found {
+      text-align: center;
+      padding: 80px var(--spacing-8);
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">BGA Electric</a>
+    <a href="index.html" class="nav-cart">
+      Cotización
+      <span class="nav-cart-count" id="cart-count">0</span>
+    </a>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="index.html">Catálogo</a> /
+    <span id="breadcrumb-familia">Producto</span> /
+    <span id="breadcrumb-name">—</span>
+  </div>
+
+  <!-- PAGE -->
+  <div class="page" id="page-content">
+    <div class="not-found">Cargando producto...</div>
+  </div>
+
+  <script>
+    // Lê cotização do localStorage pra manter contador sincronizado
+    let cotizacion = JSON.parse(localStorage.getItem('cotizacion') || '[]');
+    let qty = 1;
+    let produto = null;
+
+    // Atualiza contador nav
+    function atualizarContador() {
+      document.getElementById('cart-count').textContent = cotizacion.length;
+    }
+
+    atualizarContador();
+
+    // Pega SKU da URL
+    const params = new URLSearchParams(window.location.search);
+    const sku = params.get('sku');
+
+    if (!sku) {
+      document.getElementById('page-content').innerHTML =
+        '<div class="not-found">SKU no especificado. <a href="index.html">Volver al catálogo</a></div>';
+    } else {
+      fetch('products.json')
+        .then(res => res.json())
+        .then(data => {
+          produto = data.find(p => p.sku === sku);
+          if (!produto) {
+            document.getElementById('page-content').innerHTML =
+              '<div class="not-found">Producto no encontrado. <a href="index.html">Volver al catálogo</a></div>';
+          } else {
+            renderProduto(produto);
+          }
+        });
+    }
+
+    function renderProduto(p) {
+      // Breadcrumb
+      document.getElementById('breadcrumb-familia').textContent = p.familia;
+      document.getElementById('breadcrumb-name').textContent = p.name;
+      document.title = `${p.name} · BGA Electric`;
+
+      const jaExiste = cotizacion.find(c => c.sku === p.sku);
+
+      document.getElementById('page-content').innerHTML = `
+        <div class="product-grid">
+
+          <!-- IMAGEM -->
+          <div class="image-area">
+            <div class="image-main">
+              <svg width="180" height="140" viewBox="0 0 180 140" fill="none">
+                <rect x="20" y="30" width="140" height="80" rx="4"
+                  stroke="#DDDDE1" stroke-width="1.5" fill="none"/>
+                <text x="90" y="75" text-anchor="middle"
+                  font-size="11" fill="#99999E" font-family="Maven Pro, sans-serif">
+                  ${p.sku}
+                </text>
+                <text x="90" y="90" text-anchor="middle"
+                  font-size="9" fill="#DDDDE1" font-family="Maven Pro, sans-serif">
+                  imagen próximamente
+                </text>
+              </svg>
+            </div>
+            <div class="image-thumbs">
+              <div class="thumb active"></div>
+              <div class="thumb"></div>
+              <div class="thumb"></div>
+            </div>
+          </div>
+
+          <!-- INFO -->
+          <div class="info-area">
+
+            <div>
+              <span class="tag-familia">${p.familia}</span>
+            </div>
+
+            <div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-sku">${p.sku} · ${p.tipo}</div>
+            </div>
+
+            <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.6;">
+              ${p.descripcion}
+            </p>
+
+            <!-- TIPO -->
+            <div>
+              <div class="selector-label">Tipo</div>
+              <div class="selector-chips">
+                <span class="chip active">${p.tipo}</span>
+              </div>
+            </div>
+
+            <!-- MATERIAL -->
+            <div>
+              <div class="selector-label">Material</div>
+              <div class="selector-chips">
+                <span class="chip active">${p.material}</span>
+                ${p.material !== 'AISI 304' ? '<span class="chip">AISI 304</span>' : ''}
+                ${p.material !== 'Aluminio' ? '<span class="chip">Aluminio</span>' : ''}
+              </div>
+            </div>
+
+            <!-- SKU COMPOSTO -->
+            <div class="sku-composed">
+              <div class="sku-composed-label">Código del producto</div>
+              <div class="sku-composed-value" id="sku-display">${p.sku} · ${p.material}</div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-row">
+              <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <span class="qty-value" id="qty-display">1</span>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+              </div>
+              <button class="btn-agregar ${jaExiste ? 'added' : ''}" id="btn-agregar"
+                onclick="agregar()">
+                ${jaExiste ? '✓ Agregado' : '+ Agregar a cotización'}
+              </button>
+              <button class="btn-whatsapp" onclick="whatsapp()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white">
+                  <path d="M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3.1 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm5.6 14.2c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3 0-1.4.7-2.1 1-2.4.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5.2.5.7 1.7.8 1.8.1.1.1.3 0 .5-.1.2-.2.3-.4.5l-.5.6c-.2.2-.3.3-.1.6.2.3.9 1.5 1.9 2.4 1.3 1.1 2.4 1.5 2.7 1.6.3.1.5.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.6.8 1.9.9.3.1.5.2.6.3 0 .1 0 .8-.3 1.5z"/>
+                </svg>
+                WhatsApp
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TABS -->
+        <div class="specs-card">
+          <div class="tabs-bar" style="margin: 0 calc(-1 * var(--spacing-6)); padding: 0 var(--spacing-6);">
+            <span class="tab active">Especificaciones</span>
+            <span class="tab">Aplicaciones</span>
+            <span class="tab">Normas</span>
+          </div>
+
+          <table class="specs-table" style="margin-top: var(--spacing-4);">
+            <tr>
+              <td>Familia</td>
+              <td>${p.familia}</td>
+            </tr>
+            <tr>
+              <td>Tipo</td>
+              <td>${p.tipo}</td>
+            </tr>
+            <tr>
+              <td>Material</td>
+              <td>${p.material}</td>
+            </tr>
+            <tr>
+              <td>Revestimiento estándar</td>
+              <td>${p.revestimiento || '—'}</td>
+            </tr>
+            <tr>
+              <td>Longitud estándar</td>
+              <td>${p.longitud || '—'}</td>
+            </tr>
+            <tr>
+              <td>Variantes disponibles</td>
+              <td>${p.variantes}</td>
+            </tr>
+            <tr>
+              <td>Norma</td>
+              <td>${p.norma || '—'}</td>
+            </tr>
+            <tr>
+              <td>Aplicación</td>
+              <td>${p.aplicacion || '—'}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function changeQty(delta) {
+      qty = Math.max(1, qty + delta);
+      document.getElementById('qty-display').textContent = qty;
+    }
+
+    function agregar() {
+      if (!produto) return;
+      const jaExiste = cotizacion.find(c => c.sku === produto.sku);
+      if (!jaExiste) {
+        cotizacion.push({ ...produto, qty });
+        localStorage.setItem('cotizacion', JSON.stringify(cotizacion));
+        atualizarContador();
+        const btn = document.getElementById('btn-agregar');
+        btn.textContent = '✓ Agregado';
+        btn.classList.add('added');
+      }
+    }
+
+    function whatsapp() {
+      if (!produto) return;
+      const msg = `Hola, quisiera cotizar:\n• ${produto.sku} — ${produto.name} · ${qty} un`;
+      window.open(`https://wa.me/595XXXXXXXXX?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+
+</body>
+</html>
